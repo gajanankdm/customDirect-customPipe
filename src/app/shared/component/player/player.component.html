@@ -1,0 +1,40 @@
+
+<div class="col-md-4">
+  <div class="form-group">
+    <label for="seachValue">searchvalue</label>
+    <input type="text" name="seachValue" id="seachValue" 
+   [(ngModel)]="seachValue"
+   name="seachValue"
+    class="form-control">
+  </div>
+</div>
+
+
+
+<table class=" table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Country</th>
+      <th>Sport</th>
+      <th>Team</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let player of plyrArr| filter:seachValue; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ player.name }}</td>
+      <td>{{ player.age }}</td>
+      <td>{{ player.country }}</td>
+      <td>{{ player.sport }}</td>
+      <td>{{ player.team || 'N/A' }}</td>
+      <td>
+        {{ player.isActive ? 'Active' : 'Inactive' }}
+      </td>
+    </tr>
+  </tbody>
+</table>
